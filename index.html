@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -160,7 +159,7 @@ button.sec:hover {
     <input id="loginReg" type="text" placeholder="e.g. PS786-AR-001 or PS786-AM-000">
     <label for="loginCode">Code</label>
     <input id="loginCode" type="password" placeholder="Enter your code">
-    <button type="button" onclick="doLogin()">LOGIN</button>
+    <button type="button" id="btnLoginNow">LOGIN</button>
     <p class="err" id="loginErr"></p>
   </div>
 
@@ -171,17 +170,17 @@ button.sec:hover {
         <h2 style="margin:0;" id="mWelcome">Member Portal</h2>
         <span class="badge" id="mBadge"></span>
       </div>
-      <button type="button" class="sec" style="width:auto;margin:0;padding:10px 16px;" onclick="doLogout()">Logout</button>
+      <button type="button" class="sec" style="width:auto;margin:0;padding:10px 16px;" id="btnMemberLogout">Logout</button>
     </div>
 
     <div class="nav">
-      <button type="button" class="active" id="btn_mDash" onclick="openMemberTab('mDash', this)">Dashboard</button>
-      <button type="button" id="btn_mDrama" onclick="openMemberTab('mDrama', this)">Drama</button>
-      <button type="button" id="btn_mSalary" onclick="openMemberTab('mSalary', this)">Salary</button>
-      <button type="button" id="btn_mAccount" onclick="openMemberTab('mAccount', this)">Account</button>
-      <button type="button" id="btn_mRequest" onclick="openMemberTab('mRequest', this)">Submit your request</button>
-      <button type="button" id="btn_mAnnounce" onclick="openMemberTab('mAnnounce', this)">Announcement</button>
-      <button type="button" id="btn_mCode" onclick="openMemberTab('mCode', this)">Change Code</button>
+      <button type="button" class="active" data-msec="mDash">Dashboard</button>
+      <button type="button" data-msec="mDrama">Drama</button>
+      <button type="button" data-msec="mSalary">Salary</button>
+      <button type="button" data-msec="mAccount">Account</button>
+      <button type="button" data-msec="mRequest">Submit your request</button>
+      <button type="button" data-msec="mAnnounce">Announcement</button>
+      <button type="button" data-msec="mCode">Change Code</button>
     </div>
 
     <!-- 1. DASHBOARD -->
@@ -223,7 +222,7 @@ button.sec:hover {
       <input id="reqSubject" type="text" placeholder="Application subject">
       <label for="reqText">Application</label>
       <textarea id="reqText" placeholder="Write your application here..."></textarea>
-      <button type="button" onclick="sendRequest()">Submit Application</button>
+      <button type="button" id="btnSendReq">Submit Application</button>
       <p class="ok" id="reqMsg"></p>
       <p class="err" id="reqErr"></p>
       <h3 style="margin-top:20px;">My Submitted Applications</h3>
@@ -243,7 +242,7 @@ button.sec:hover {
       <input id="oldCodeInput" type="password" placeholder="Enter current code">
       <label for="newCodeInput">New Code</label>
       <input id="newCodeInput" type="password" placeholder="Enter new code">
-      <button type="button" onclick="saveNewMemberCode()">Update Code</button>
+      <button type="button" id="btnSaveMemberCode">Update Code</button>
       <p class="ok" id="codeMsg"></p>
       <p class="err" id="codeErr"></p>
     </div>
@@ -256,20 +255,20 @@ button.sec:hover {
         <h2 style="margin:0;">Admin Portal — Touseef</h2>
         <span class="badge">PS786-AM-000 (Full Control)</span>
       </div>
-      <button type="button" class="sec" style="width:auto;margin:0;padding:10px 16px;" onclick="doLogout()">Logout</button>
+      <button type="button" class="sec" style="width:auto;margin:0;padding:10px 16px;" id="btnAdminLogout">Logout</button>
     </div>
 
     <div class="nav">
-      <button type="button" class="active" onclick="openAdminTab('aMembers', this)">Manage Team Portals</button>
-      <button type="button" onclick="openAdminTab('aAnnounce', this)">Announcements</button>
-      <button type="button" onclick="openAdminTab('aRequests', this)">Applications</button>
-      <button type="button" onclick="openAdminTab('aCode', this)">Change Admin Code</button>
+      <button type="button" class="active" data-asec="aMembers">Manage Team Portals</button>
+      <button type="button" data-asec="aAnnounce">Announcements</button>
+      <button type="button" data-asec="aRequests">Applications</button>
+      <button type="button" data-asec="aCode">Change Admin Code</button>
     </div>
 
     <!-- ADMIN: EDIT ANY TEAM MEMBER -->
     <div id="aMembers" class="aSection" style="display:block;">
       <label for="adminSelectReg">Select Team Member</label>
-      <select id="adminSelectReg" onchange="fillAdminForm()">
+      <select id="adminSelectReg">
         <option value="PS786-AR-001">Faizan Shah (PS786-AR-001)</option>
         <option value="PS786-AR-002">Umer Shah (PS786-AR-002)</option>
         <option value="PS786-AR-003">Shahbaz Shah (PS786-AR-003)</option>
@@ -333,7 +332,7 @@ button.sec:hover {
       <label for="fAccNote">Account Transfer Notes</label>
       <input id="fAccNote" type="text" placeholder="e.g. Last transfer cleared">
 
-      <button type="button" onclick="saveMemberFromAdmin()">Save Changes to Member Portal</button>
+      <button type="button" id="btnSaveMemberAdmin">Save Changes to Member Portal</button>
       <p class="ok" id="aSaveMsg"></p>
       <p class="err" id="aSaveErr"></p>
     </div>
@@ -345,7 +344,7 @@ button.sec:hover {
       <input id="annTitle" type="text" placeholder="Announcement title">
       <label for="annBody">Message</label>
       <textarea id="annBody" placeholder="Write announcement for team members..."></textarea>
-      <button type="button" onclick="publishAnn()">Publish Announcement</button>
+      <button type="button" id="btnPublishAnn">Publish Announcement</button>
       <p class="ok" id="annMsg"></p>
       <p class="err" id="annErr"></p>
       <h3 style="margin-top:20px;">Published Announcements</h3>
@@ -365,7 +364,7 @@ button.sec:hover {
       <input id="aOldCode" type="password">
       <label for="aNewCode">New Code</label>
       <input id="aNewCode" type="password">
-      <button type="button" onclick="saveNewAdminCode()">Update Admin Code</button>
+      <button type="button" id="btnSaveAdminCode">Update Admin Code</button>
       <p class="ok" id="aCodeMsg"></p>
       <p class="err" id="aCodeErr"></p>
     </div>
@@ -373,200 +372,207 @@ button.sec:hover {
 </div>
 
 <script>
-var DEFAULT_CODE = "12345678";
-var STORAGE_KEY = "p_series_portal_final_v1";
+(function () {
+  var DEFAULT_CODE = "12345678";
+  var STORAGE_KEY = "p_series_portal_v2";
 
-var BASE_MEMBERS = {
-  "PS786-AR-001": { name: "Faizan Shah", fatherName: "", dob: "", contact: "", joiningDate: "", photo: "", dramaCount: "0", currentDrama: "None", dramaPerformance: "", currentSalary: "Not Set", totalTransferred: "PKR 0", accountNote: "", code: DEFAULT_CODE },
-  "PS786-AR-002": { name: "Umer Shah", fatherName: "", dob: "", contact: "", joiningDate: "", photo: "", dramaCount: "0", currentDrama: "None", dramaPerformance: "", currentSalary: "Not Set", totalTransferred: "PKR 0", accountNote: "", code: DEFAULT_CODE },
-  "PS786-AR-003": { name: "Shahbaz Shah", fatherName: "", dob: "", contact: "", joiningDate: "", photo: "", dramaCount: "0", currentDrama: "None", dramaPerformance: "", currentSalary: "Not Set", totalTransferred: "PKR 0", accountNote: "", code: DEFAULT_CODE },
-  "PS786-AR-004": { name: "Majid Shah", fatherName: "", dob: "", contact: "", joiningDate: "", photo: "", dramaCount: "0", currentDrama: "None", dramaPerformance: "", currentSalary: "Not Set", totalTransferred: "PKR 0", accountNote: "", code: DEFAULT_CODE },
-  "PS786-AR-005": { name: "Tipu Shah", fatherName: "", dob: "", contact: "", joiningDate: "", photo: "", dramaCount: "0", currentDrama: "None", dramaPerformance: "", currentSalary: "Not Set", totalTransferred: "PKR 0", accountNote: "", code: DEFAULT_CODE },
-  "PS786-AR-006": { name: "Hamza Shah", fatherName: "", dob: "", contact: "", joiningDate: "", photo: "", dramaCount: "0", currentDrama: "None", dramaPerformance: "", currentSalary: "Not Set", totalTransferred: "PKR 0", accountNote: "", code: DEFAULT_CODE }
-};
-
-function makeFreshMembers() {
-  var out = {};
-  for (var reg in BASE_MEMBERS) {
-    out[reg] = {};
-    for (var prop in BASE_MEMBERS[reg]) {
-      out[reg][prop] = BASE_MEMBERS[reg][prop];
-    }
-  }
-  return out;
-}
-
-function makeFreshState() {
-  return {
-    admin: { reg: "PS786-AM-000", name: "Touseef", code: DEFAULT_CODE },
-    members: makeFreshMembers(),
-    announcements: [],
-    requests: []
+  var BASE_MEMBERS = {
+    "PS786-AR-001": { name: "Faizan Shah", fatherName: "", dob: "", contact: "", joiningDate: "", photo: "", dramaCount: "0", currentDrama: "None", dramaPerformance: "", currentSalary: "Not Set", totalTransferred: "PKR 0", accountNote: "", code: DEFAULT_CODE },
+    "PS786-AR-002": { name: "Umer Shah", fatherName: "", dob: "", contact: "", joiningDate: "", photo: "", dramaCount: "0", currentDrama: "None", dramaPerformance: "", currentSalary: "Not Set", totalTransferred: "PKR 0", accountNote: "", code: DEFAULT_CODE },
+    "PS786-AR-003": { name: "Shahbaz Shah", fatherName: "", dob: "", contact: "", joiningDate: "", photo: "", dramaCount: "0", currentDrama: "None", dramaPerformance: "", currentSalary: "Not Set", totalTransferred: "PKR 0", accountNote: "", code: DEFAULT_CODE },
+    "PS786-AR-004": { name: "Majid Shah", fatherName: "", dob: "", contact: "", joiningDate: "", photo: "", dramaCount: "0", currentDrama: "None", dramaPerformance: "", currentSalary: "Not Set", totalTransferred: "PKR 0", accountNote: "", code: DEFAULT_CODE },
+    "PS786-AR-005": { name: "Tipu Shah", fatherName: "", dob: "", contact: "", joiningDate: "", photo: "", dramaCount: "0", currentDrama: "None", dramaPerformance: "", currentSalary: "Not Set", totalTransferred: "PKR 0", accountNote: "", code: DEFAULT_CODE },
+    "PS786-AR-006": { name: "Hamza Shah", fatherName: "", dob: "", contact: "", joiningDate: "", photo: "", dramaCount: "0", currentDrama: "None", dramaPerformance: "", currentSalary: "Not Set", totalTransferred: "PKR 0", accountNote: "", code: DEFAULT_CODE }
   };
-}
 
-function sanitizeState(raw) {
-  var fresh = makeFreshState();
-  if (!raw || typeof raw !== "object") return fresh;
-
-  if (raw.admin && typeof raw.admin === "object") {
-    for (var ak in raw.admin) fresh.admin[ak] = raw.admin[ak];
+  function freshState() {
+    var mCopy = {};
+    var regs = Object.keys(BASE_MEMBERS);
+    for (var i = 0; i < regs.length; i++) {
+      var r = regs[i];
+      mCopy[r] = {
+        name: BASE_MEMBERS[r].name,
+        fatherName: BASE_MEMBERS[r].fatherName,
+        dob: BASE_MEMBERS[r].dob,
+        contact: BASE_MEMBERS[r].contact,
+        joiningDate: BASE_MEMBERS[r].joiningDate,
+        photo: BASE_MEMBERS[r].photo,
+        dramaCount: BASE_MEMBERS[r].dramaCount,
+        currentDrama: BASE_MEMBERS[r].currentDrama,
+        dramaPerformance: BASE_MEMBERS[r].dramaPerformance,
+        currentSalary: BASE_MEMBERS[r].currentSalary,
+        totalTransferred: BASE_MEMBERS[r].totalTransferred,
+        accountNote: BASE_MEMBERS[r].accountNote,
+        code: BASE_MEMBERS[r].code
+      };
+    }
+    return {
+      admin: { reg: "PS786-AM-000", name: "Touseef", code: DEFAULT_CODE },
+      members: mCopy,
+      announcements: [],
+      requests: []
+    };
   }
-  if (raw.members && typeof raw.members === "object") {
-    for (var mReg in fresh.members) {
-      if (raw.members[mReg] && typeof raw.members[mReg] === "object") {
-        for (var mk in raw.members[mReg]) {
-          fresh.members[mReg][mk] = raw.members[mReg][mk];
+
+  function loadInitialState() {
+    var st = freshState();
+    try {
+      if (window.localStorage) {
+        var raw = window.localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === "object") {
+            if (parsed.admin && parsed.admin.code) st.admin.code = String(parsed.admin.code);
+            if (parsed.members && typeof parsed.members === "object") {
+              var keys = Object.keys(st.members);
+              for (var i = 0; i < keys.length; i++) {
+                var k = keys[i];
+                if (parsed.members[k] && typeof parsed.members[k] === "object") {
+                  var fKeys = Object.keys(st.members[k]);
+                  for (var j = 0; j < fKeys.length; j++) {
+                    var fk = fKeys[j];
+                    if (typeof parsed.members[k][fk] === "string") {
+                      st.members[k][fk] = parsed.members[k][fk];
+                    }
+                  }
+                }
+              }
+            }
+            if (parsed.announcements && parsed.announcements.length) st.announcements = parsed.announcements;
+            if (parsed.requests && parsed.requests.length) st.requests = parsed.requests;
+          }
         }
       }
-    }
-  }
-  if (raw.announcements && raw.announcements.length) {
-    fresh.announcements = raw.announcements;
-  }
-  if (raw.requests && raw.requests.length) {
-    fresh.requests = raw.requests;
-  }
-  return fresh;
-}
-
-function loadPortalData() {
-  try {
-    var txt = localStorage.getItem(STORAGE_KEY);
-    if (!txt) return makeFreshState();
-    return sanitizeState(JSON.parse(txt));
-  } catch (e) {
-    return makeFreshState();
-  }
-}
-
-var portalData = loadPortalData();
-var currentUserReg = null;
-var currentUserRole = null;
-
-function savePortalData() {
-  try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(portalData));
-  } catch (e) {}
-  if (typeof window.syncPortalToFirebase === "function") {
-    window.syncPortalToFirebase(portalData);
-  }
-}
-
-window.receiveFirebasePortalData = function (incoming) {
-  portalData = sanitizeState(incoming);
-  try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(portalData));
-  } catch (e) {}
-  if (currentUserRole === "member" && currentUserReg) {
-    showMemberData(currentUserReg);
-  } else if (currentUserRole === "admin") {
-    showAdminLists();
-  }
-};
-
-window.getPortalDataForFirebase = function () {
-  return portalData;
-};
-
-function escHtml(v) {
-  return String(v || "")
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;");
-}
-
-function doLogin() {
-  var regEl = document.getElementById("loginReg");
-  var codeEl = document.getElementById("loginCode");
-  var errEl = document.getElementById("loginErr");
-  var reg = regEl ? regEl.value.replace(/^\s+|\s+$/g, "").toUpperCase() : "";
-  var code = codeEl ? codeEl.value.replace(/^\s+|\s+$/g, "") : "";
-  errEl.innerHTML = "";
-
-  if (!reg || !code) {
-    errEl.innerHTML = "Please enter Registration Number and Code.";
-    return;
+    } catch (e) {}
+    return st;
   }
 
-  if (reg === portalData.admin.reg) {
-    if (code !== portalData.admin.code) {
-      errEl.innerHTML = "Invalid Admin Code.";
+  var state = loadInitialState();
+  var activeReg = null;
+  var activeRole = null;
+
+  function persist() {
+    try {
+      if (window.localStorage) {
+        window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      }
+    } catch (e) {}
+  }
+
+  function esc(str) {
+    return String(str || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function setText(id, val) {
+    var el = document.getElementById(id);
+    if (el) el.innerHTML = esc(val);
+  }
+
+  function onLoginClick() {
+    var regInput = document.getElementById("loginReg");
+    var codeInput = document.getElementById("loginCode");
+    var errBox = document.getElementById("loginErr");
+    var regVal = regInput ? regInput.value.replace(/^\s+|\s+$/g, "").toUpperCase() : "";
+    var codeVal = codeInput ? codeInput.value.replace(/^\s+|\s+$/g, "") : "";
+
+    if (errBox) errBox.innerHTML = "";
+
+    if (!regVal || !codeVal) {
+      if (errBox) errBox.innerHTML = "Please enter Registration Number and Code.";
       return;
     }
-    currentUserRole = "admin";
-    currentUserReg = reg;
-    document.getElementById("loginScreen").style.display = "none";
-    document.getElementById("memberPortal").style.display = "none";
-    document.getElementById("adminPortal").style.display = "block";
-    fillAdminForm();
-    showAdminLists();
-    return;
-  }
 
-  var member = portalData.members[reg];
-  if (!member) {
-    errEl.innerHTML = "Registration Number not found.";
-    return;
-  }
-  if (code !== member.code) {
-    errEl.innerHTML = "Invalid Code.";
-    return;
-  }
-
-  currentUserRole = "member";
-  currentUserReg = reg;
-  document.getElementById("loginScreen").style.display = "none";
-  document.getElementById("adminPortal").style.display = "none";
-  document.getElementById("memberPortal").style.display = "block";
-  openMemberTab("mDash", document.getElementById("btn_mDash"));
-  showMemberData(reg);
-}
-
-function showMemberData(reg) {
-  var m = portalData.members[reg];
-  document.getElementById("mWelcome").innerHTML = escHtml(m.name) + " — Portal";
-  document.getElementById("mBadge").innerHTML = escHtml(reg);
-
-  var img = document.getElementById("dPhoto");
-  if (m.photo) {
-    img.src = m.photo;
-    img.style.display = "block";
-  } else {
-    img.removeAttribute("src");
-    img.style.display = "none";
-  }
-
-  document.getElementById("dName").innerHTML = escHtml(m.name || "-");
-  document.getElementById("dFather").innerHTML = escHtml(m.fatherName || "-");
-  document.getElementById("dReg").innerHTML = escHtml(reg);
-  document.getElementById("dDob").innerHTML = escHtml(m.dob || "-");
-  document.getElementById("dContact").innerHTML = escHtml(m.contact || "-");
-  document.getElementById("dJoin").innerHTML = escHtml(m.joiningDate || "-");
-
-  document.getElementById("drCount").innerHTML = escHtml(m.dramaCount || "0");
-  document.getElementById("drCurrent").innerHTML = escHtml(m.currentDrama || "None");
-  document.getElementById("drPerf").innerHTML = escHtml(m.dramaPerformance || "No performance record added yet.");
-
-  document.getElementById("sCurrent").innerHTML = escHtml(m.currentSalary || "Not Set");
-  document.getElementById("aTransferred").innerHTML = escHtml(m.totalTransferred || "PKR 0");
-  document.getElementById("aNote").innerHTML = escHtml(m.accountNote || "-");
-
-  var annHtml = "";
-  if (portalData.announcements.length > 0) {
-    for (var i = 0; i < portalData.announcements.length; i++) {
-      var a = portalData.announcements[i];
-      annHtml += '<div class="card-item"><strong>' + escHtml(a.title) + '</strong><div style="color:#94a3b8;font-size:12px;">' + escHtml(a.date) + '</div><p style="margin:8px 0 0;">' + escHtml(a.body) + '</p></div>';
+    if (regVal === state.admin.reg) {
+      if (codeVal !== state.admin.code) {
+        if (errBox) errBox.innerHTML = "Invalid Admin Code.";
+        return;
+      }
+      activeRole = "admin";
+      activeReg = regVal;
+      document.getElementById("loginScreen").style.display = "none";
+      document.getElementById("memberPortal").style.display = "none";
+      document.getElementById("adminPortal").style.display = "block";
+      switchAdminSec("aMembers");
+      fillAdminForm();
+      renderAdminLists();
+      return;
     }
-  } else {
-    annHtml = '<div class="card-item">No announcements yet.</div>';
-  }
-  document.getElementById("memberAnnList").innerHTML = annHtml;
 
-  var mine = [];
-  for (var j = 0; j < portalData.requests.length; j++) {
-    if (portalData.requests[j].reg === reg) mine.push(portalData.requests[j]);
+    var member = state.members[regVal];
+    if (!member) {
+      if (errBox) errBox.innerHTML = "Registration Number not found (" + esc(regVal) + ").";
+      return;
+    }
+    if (codeVal !== member.code) {
+      if (errBox) errBox.innerHTML = "Invalid Code.";
+      return;
+    }
+
+    activeRole = "member";
+    activeReg = regVal;
+    document.getElementById("loginScreen").style.display = "none";
+    document.getElementById("adminPortal").style.display = "none";
+    document.getElementById("memberPortal").style.display = "block";
+    switchMemberSec("mDash");
+    renderMember(regVal);
   }
-  var reqHtml = "";
-  if (
+
+  function renderMember(reg) {
+    var m = state.members[reg];
+    setText("mWelcome", m.name + " — Portal");
+    setText("mBadge", reg);
+
+    var img = document.getElementById("dPhoto");
+    if (img) {
+      if (m.photo) {
+        img.src = m.photo;
+        img.style.display = "block";
+      } else {
+        img.removeAttribute("src");
+        img.style.display = "none";
+      }
+    }
+
+    setText("dName", m.name || "-");
+    setText("dFather", m.fatherName || "-");
+    setText("dReg", reg);
+    setText("dDob", m.dob || "-");
+    setText("dContact", m.contact || "-");
+    setText("dJoin", m.joiningDate || "-");
+
+    setText("drCount", m.dramaCount || "0");
+    setText("drCurrent", m.currentDrama || "None");
+    setText("drPerf", m.dramaPerformance || "No performance record added yet.");
+
+    setText("sCurrent", m.currentSalary || "Not Set");
+    setText("aTransferred", m.totalTransferred || "PKR 0");
+    setText("aNote", m.accountNote || "-");
+
+    var annHtml = "";
+    if (state.announcements.length > 0) {
+      for (var i = 0; i < state.announcements.length; i++) {
+        var a = state.announcements[i];
+        annHtml += '<div class="card-item"><strong>' + esc(a.title) + '</strong><div style="color:#94a3b8;font-size:12px;">' + esc(a.date) + '</div><p style="margin:8px 0 0;">' + esc(a.body) + '</p></div>';
+      }
+    } else {
+      annHtml = '<div class="card-item">No announcements yet.</div>';
+    }
+    document.getElementById("memberAnnList").innerHTML = annHtml;
+
+    var mine = [];
+    for (var j = 0; j < state.requests.length; j++) {
+      if (state.requests[j].reg === reg) mine.push(state.requests[j]);
+    }
+    var reqHtml = "";
+    if (mine.length > 0) {
+      for (var k = 0; k < mine.length; k++) {
+        var r = mine[k];
+  
+
+
+
+      
