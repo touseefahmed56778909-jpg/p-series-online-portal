@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -7,51 +6,154 @@
 <title>P Series Online Portal</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial;background:#101827;color:white}
+body{margin:0;font-family:Arial,sans-serif;background:#101827;color:white}
 .container{max-width:430px;margin:70px auto;padding:25px}
-h1{text-align:center;color:#55b8ff}
-.card{background:#1e293b;padding:25px;border-radius:15px;margin-top:25px}
+h1{text-align:center;color:#55b8ff;margin-bottom:5px}
+.card,.profile{background:#1e293b;padding:25px;border-radius:15px;margin-top:25px}
 input,button{width:100%;padding:14px;margin-top:15px;border:0;border-radius:8px;font-size:16px}
-button{background:#1688dc;color:white;font-weight:bold}
+input{background:#0f172a;color:white;border:1px solid #334155}
+button{background:#1688dc;color:white;font-weight:bold;cursor:pointer}
+button:hover{background:#1273b8}
 .profile{display:none}
-.profile img{width:110px;height:110px;border-radius:50%;object-fit:cover}
+.profile img{width:110px;height:110px;border-radius:50%;object-fit:cover;display:block;margin:15px auto;border:2px solid #55b8ff}
 .info{background:#334155;padding:12px;border-radius:8px;margin-top:10px}
+#error{color:#f87171;margin-top:12px;min-height:20px}
 </style>
 </head>
 <body>
 <div class="container">
 <h1>P SERIES</h1>
-<p style="text-align:center">OFFICIAL ONLINE PORTAL</p>
+<p style="text-align:center;color:#cbd5e1;margin-top:0">OFFICIAL ONLINE PORTAL</p>
 
 <div class="card" id="login">
 <h2>Team Login</h2>
-<input id="reg" placeholder="Registration Number">
+<input id="reg" placeholder="Registration Number (e.g. PS786-AR-003)">
 <input id="code" type="password" placeholder="Access Code">
-<button onclick="login()">LOGIN</button>
+<button type="button" onclick="login()">LOGIN</button>
 <p id="error"></p>
 </div>
 
 <div class="profile" id="dashboard">
 <h2>Actor Dashboard</h2>
-<img src="" id="photo" alt="Actor photo">
+<img src="https://via.placeholder.com/110" id="photo" alt="Actor photo">
 <div class="info">Name: <span id="name"></span></div>
 <div class="info">Registration: <span id="number"></span></div>
 <div class="info">Date of Birth: <span id="dob"></span></div>
 <div class="info">Contact: <span id="contact"></span></div>
 <div class="info">Application Status: <span id="status"></span></div>
-<button onclick="logout()">LOGOUT</button>
+<button type="button" onclick="logout()">LOGOUT</button>
 </div>
 </div>
 
-<script>
-function login(){
-document.getElementById('error').innerText=
-'Firebase authentication will be connected in the next step.';
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getFirestore, doc, getDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+// 1. Apni Firebase project config yahan paste karein
+const firebaseConfig = {
+  apiKey: "YOUR_API_KEY",
+  authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
+  projectId: "YOUR_PROJECT_ID",
+  storageBucket: "YOUR_PROJECT_ID.appspot.com",
+  messagingSenderId: "YOUR_SENDER_ID",
+  appId: "YOUR_APP_ID"
+};
+
+const firebaseConfigured = !firebaseConfig.apiKey.startsWith("YOUR_");
+const db = firebaseConfigured ? getFirestore(initializeApp(firebaseConfig)) : null;
+
+// Fallback demo record jab tak Firebase config na bhara ho
+const demoUsers = {
+  "PS786-AR-003": {
+    accessCode: "1234",
+    name: "Sample Actor",
+    dob: "14-08-2008",
+    contact: "+92 300 0000000",
+    status: "Approved",
+    photo: "https://via.placeholder.com/110"
+  }
+};
+
+let unsubscribeLive = null;
+
+function renderProfile(regNo, data) {
+  document.getElementById("name").innerText = data.name || "-";
+  document.getElementById("number").innerText = regNo;
+  document.getElementById("dob").innerText = data.dob || "-";
+  document.getElementById("contact").innerText = data.contact || "-";
+  document.getElementById("status").innerText = data.status || "-";
+  if (data.photo) {
+    document.getElementById("photo").src = data.photo;
+  }
+  document.getElementById("login").style.display = "none";
+  document.getElementById("dashboard").style.display = "block";
+  document.getElementById("error").innerText = "";
 }
-function logout(){
-document.getElementById('dashboard').style.display='none';
-document.getElementById('login').style.display='block';
+
+function startLiveSync(regNo) {
+  if (unsubscribeLive) {
+    unsubscribeLive();
+    unsubscribeLive = null;
+  }
+  if (!db) return;
+
+  // Firestore mein is registration document ke changes live sunta hai
+  const ref = doc(db, "actors", regNo);
+  unsubscribeLive = onSnapshot(ref, (snap) => {
+    if (snap.exists()) {
+      renderProfile(regNo, snap.data());
+    }
+  });
 }
+
+window.login = async function () {
+  const regNo = document.getElementById("reg").value.trim().toUpperCase();
+  const accessCode = document.getElementById("code").value.trim();
+  const errorEl = document.getElementById("error");
+  errorEl.innerText = "";
+
+  if (!regNo || !accessCode) {
+    errorEl.innerText = "Please enter both Registration Number and Access Code.";
+    return;
+  }
+
+  if (firebaseConfigured && db) {
+    try {
+      const ref = doc(db, "actors", regNo);
+      const snap = await getDoc(ref);
+      if (!snap.exists()) {
+        errorEl.innerText = "Registration number not found.";
+        return;
+      }
+      const data = snap.data();
+      if (String(data.accessCode) !== accessCode) {
+        errorEl.innerText = "Invalid access code.";
+        return;
+      }
+      renderProfile(regNo, data);
+      startLiveSync(regNo);
+    } catch (err) {
+      errorEl.innerText = "Database error: " + err.message;
+    }
+  } else {
+    const user = demoUsers[regNo];
+    if (!user || user.accessCode !== accessCode) {
+      errorEl.innerText = "Invalid credentials. For demo test use PS786-AR-003 and code 1234.";
+      return;
+    }
+    renderProfile(regNo, user);
+  }
+};
+
+window.logout = function () {
+  if (unsubscribeLive) {
+    unsubscribeLive();
+    unsubscribeLive = null;
+  }
+  document.getElementById("dashboard").style.display = "none";
+  document.getElementById("login").style.display = "block";
+  document.getElementById("code").value = "";
+};
 </script>
 </body>
 </html>
