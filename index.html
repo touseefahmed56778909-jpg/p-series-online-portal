@@ -46,7 +46,7 @@ button.sec:hover{background:#475569}
     <input id="loginReg" placeholder="e.g. PS786-AR-001 or PS786-AM-000">
     <label for="loginCode">Code</label>
     <input id="loginCode" type="password" placeholder="Enter your code">
-    <button type="button" onclick="handleLogin()">LOGIN</button>
+    <button type="button" id="loginBtn" onclick="handleLogin()">LOGIN</button>
     <p class="err" id="loginErr"></p>
   </div>
 
@@ -258,25 +258,11 @@ button.sec:hover{background:#475569}
   </div>
 </div>
 
-<script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-
-// Apni Firebase config yahan daalein (agar abhi nahi hai to local storage kaam karega)
-const firebaseConfig = {
-  apiKey: "YOUR_API_KEY",
-  authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
-  projectId: "YOUR_PROJECT_ID",
-  storageBucket: "YOUR_PROJECT_ID.appspot.com",
-  messagingSenderId: "YOUR_SENDER_ID",
-  appId: "YOUR_APP_ID"
-};
-
+<script>
 const DEFAULT_CODE = "12345678";
 const STORAGE_KEY = "p_series_portal_state_v1";
-const DOC_REF_PATH = ["portal", "p_series_main"];
 
-const initialMembers = {
+const INITIAL_MEMBERS = {
   "PS786-AR-001": { name: "Faizan Shah", fatherName: "", dob: "", contact: "", joiningDate: "", photo: "", dramaCount: "0", currentDrama: "None", dramaPerformance: "", currentSalary: "Not Set", totalTransferred: "PKR 0", accountNote: "", code: DEFAULT_CODE },
   "PS786-AR-002": { name: "Umer Shah", fatherName: "", dob: "", contact: "", joiningDate: "", photo: "", dramaCount: "0", currentDrama: "None", dramaPerformance: "", currentSalary: "Not Set", totalTransferred: "PKR 0", accountNote: "", code: DEFAULT_CODE },
   "PS786-AR-003": { name: "Shahbaz Shah", fatherName: "", dob: "", contact: "", joiningDate: "", photo: "", dramaCount: "0", currentDrama: "None", dramaPerformance: "", currentSalary: "Not Set", totalTransferred: "PKR 0", accountNote: "", code: DEFAULT_CODE },
@@ -285,32 +271,47 @@ const initialMembers = {
   "PS786-AR-006": { name: "Hamza Shah", fatherName: "", dob: "", contact: "", joiningDate: "", photo: "", dramaCount: "0", currentDrama: "None", dramaPerformance: "", currentSalary: "Not Set", totalTransferred: "PKR 0", accountNote: "", code: DEFAULT_CODE }
 };
 
+function cloneMembers() {
+  const copy = {};
+  Object.keys(INITIAL_MEMBERS).forEach(function (k) {
+    copy[k] = Object.assign({}, INITIAL_MEMBERS[k]);
+  });
+  return copy;
+}
+
 function defaultState() {
   return {
     admin: { reg: "PS786-AM-000", name: "Touseef", code: DEFAULT_CODE },
-    members: structuredClone(initialMembers),
+    members: cloneMembers(),
     announcements: [],
     requests: []
+  };
+}
+
+function normalizeState(raw) {
+  const base = defaultState();
+  if (!raw || typeof raw !== "object") return base;
+  const mergedMembers = cloneMembers();
+  if (raw.members && typeof raw.members === "object") {
+    Object.keys(mergedMembers).forEach(function (regKey) {
+      if (raw.members[regKey] && typeof raw.members[regKey] === "object") {
+        mergedMembers[regKey] = Object.assign({}, mergedMembers[regKey], raw.members[regKey]);
+      }
+    });
+  }
+  return {
+    admin: Object.assign({}, base.admin, raw.admin || {}),
+    members: mergedMembers,
+    announcements: Array.isArray(raw.announcements) ? raw.announcements : [],
+    requests: Array.isArray(raw.requests) ? raw.requests : []
   };
 }
 
 function loadState() {
   try {
     const raw = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
-    const base = defaultState();
-    if (!raw) return base;
-    return {
-      admin: { ...base.admin, ...(raw.admin || {}) },
-      members: {
-        ...base.members,
-        ...Object.fromEntries(
-          Object.keys(base.members).map(k => [k, { ...base.members[k], ...((raw.members || {})[k] || {}) }])
-        )
-      },
-      announcements: Array.isArray(raw.announcements) ? raw.announcements : [],
-      requests: Array.isArray(raw.requests) ? raw.requests : []
-    };
-  } catch {
+    return normalizeState(raw);
+  } catch (e) {
     return defaultState();
   }
 }
@@ -319,44 +320,31 @@ let state = loadState();
 let activeReg = null;
 let activeRole = null;
 
-const firebaseReady = !firebaseConfig.apiKey.startsWith("YOUR_");
-const db = firebaseReady ? getFirestore(initializeApp(firebaseConfig)) : null;
-
-async function persistState() {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-  if (db) {
-    try {
-      await setDoc(doc(db, DOC_REF_PATH[0], DOC_REF_PATH[1]), state);
-    } catch (e) {
-      console.error("Firebase sync error:", e);
-    }
+function persistState() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  } catch (e) {}
+  if (typeof window.onPortalStateUpdated === "function") {
+    window.onPortalStateUpdated(state);
   }
 }
 
-if (db) {
-  onSnapshot(doc(db, DOC_REF_PATH[0], DOC_REF_PATH[1]), (snap) => {
-    if (snap.exists()) {
-      const incoming = snap.data();
-      const base = defaultState();
-      state = {
-        admin: { ...base.admin, ...(incoming.admin || {}) },
-        members: {
-          ...base.members,
-          ...Object.fromEntries(
-            Object.keys(base.members).map(k => [k, { ...base.members[k], ...((incoming.members || {})[k] || {}) }])
-          )
-        },
-        announcements: Array.isArray(incoming.announcements) ? incoming.announcements : [],
-        requests: Array.isArray(incoming.requests) ? incoming.requests : []
-      };
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      refreshActiveViews();
-    }
-  });
-}
+window.applyExternalPortalState = function (incoming) {
+  state = normalizeState(incoming);
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  } catch (e) {}
+  refreshActiveViews();
+};
+
+window.getPortalState = function () {
+  return state;
+};
 
 function esc(str) {
-  return String(str || "").replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+  return String(str || "").replace(/[&<>"']/g, function (m) {
+    return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m];
+  });
 }
 
 function refreshActiveViews() {
@@ -367,20 +355,22 @@ function refreshActiveViews() {
   }
 }
 
-window.handleLogin = function () {
-  const reg = document.getElementById("loginReg").value.trim().toUpperCase();
-  const code = document.getElementById("loginCode").value.trim();
+function handleLogin() {
+  const regInput = document.getElementById("loginReg");
+  const codeInput = document.getElementById("loginCode");
   const err = document.getElementById("loginErr");
-  err.innerText = "";
+  const reg = (regInput ? regInput.value : "").trim().toUpperCase();
+  const code = (codeInput ? codeInput.value : "").trim();
+  if (err) err.innerText = "";
 
   if (!reg || !code) {
-    err.innerText = "Please enter Registration Number and Code.";
+    if (err) err.innerText = "Please enter Registration Number and Code.";
     return;
   }
 
   if (reg === state.admin.reg) {
     if (code !== state.admin.code) {
-      err.innerText = "Invalid Admin Code.";
+      if (err) err.innerText = "Invalid Admin Code.";
       return;
     }
     activeRole = "admin";
@@ -395,11 +385,11 @@ window.handleLogin = function () {
 
   const member = state.members[reg];
   if (!member) {
-    err.innerText = "Registration Number not found.";
+    if (err) err.innerText = "Registration Number not found.";
     return;
   }
   if (code !== member.code) {
-    err.innerText = "Invalid Code.";
+    if (err) err.innerText = "Invalid Code.";
     return;
   }
 
@@ -409,11 +399,11 @@ window.handleLogin = function () {
   document.getElementById("adminPortal").classList.add("hide");
   document.getElementById("memberPortal").classList.remove("hide");
   renderMemberPortal(reg);
-};
+}
 
 function renderMemberPortal(reg) {
   const m = state.members[reg];
-  document.getElementById("mWelcome").innerText = `${m.name} — Portal`;
+  document.getElementById("mWelcome").innerText = m.name + " — Portal";
   document.getElementById("mBadge").innerText = reg;
 
   const img = document.getElementById("dPhoto");
@@ -442,17 +432,39 @@ function renderMemberPortal(reg) {
 
   const annBox = document.getElementById("memberAnnList");
   annBox.innerHTML = state.announcements.length
-    ? state.announcements.map(a => `<div class="card-item"><strong>${esc(a.title)}</strong><div style="color:#94a3b8;font-size:12px">${esc(a.date)}</div><p style="margin:8px 0 0">${esc(a.body)}</p></div>`).join("")
-    : `<div class="card-item">No announcements yet.</div>`;
+    ? state.announcements.map(function (a) {
+        return '<div class="card-item"><strong>' + esc(a.title) + '</strong><div style="color:#94a3b8;font-size:12px">' + esc(a.date) + '</div><p style="margin:8px 0 0">' + esc(a.body) + '</p></div>';
+      }).join("")
+    : '<div class="card-item">No announcements yet.</div>';
 
-  const mine = state.requests.filter(r => r.reg === reg);
+  const mine = state.requests.filter(function (r) { return r.reg === reg; });
   const myReqBox = document.getElementById("myReqList");
   myReqBox.innerHTML = mine.length
-    ? mine.map(r => `<div class="card-item"><strong>${esc(r.subject)}</strong><div style="color:#94a3b8;font-size:12px">${esc(r.date)}</div><p style="margin:8px 0 0">${esc(r.text)}</p></div>`).join("")
-    : `<div class="card-item">No applications submitted yet.</div>`;
+    ? mine.map(function (r) {
+        return '<div class="card-item"><strong>' + esc(r.subject) + '</strong><div style="color:#94a3b8;font-size:12px">' + esc(r.date) + '</div><p style="margin:8px 0 0">' + esc(r.text) + '</p></div>';
+      }).join("")
+    : '<div class="card-item">No applications submitted yet.</div>';
 }
 
-window.switchMemberTab = function (tabId, btn) {
-  document.querySelectorAll(".m-tab").forEach(el => el.classList.add("hide"));
+function switchMemberTab(tabId, btn) {
+  document.querySelectorAll(".m-tab").forEach(function (el) { el.classList.add("hide"); });
   document.getElementById(tabId).classList.remove("hide");
-  document.querySelectorAll("#memberP
+  document.querySelectorAll("#memberPortal .nav button").forEach(function (b) { b.classList.remove("active"); });
+  if (btn) btn.classList.add("active");
+}
+
+function submitRequest() {
+  const subject = document.getElementById("reqSubject").value.trim();
+  const text = document.getElementById("reqText").value.trim();
+  const msg = document.getElementById("reqMsg");
+  const err = document.getElementById("reqErr");
+  msg.innerText = "";
+  err.innerText = "";
+
+  if (!subject || !text) {
+    err.innerText = "Please enter subject and application text.";
+    return;
+  }
+
+  const m = state.members[activeReg];
+  stat
