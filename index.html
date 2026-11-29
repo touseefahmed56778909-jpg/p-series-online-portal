@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -5,33 +6,146 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>P Series Online Portal</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#0b1220;color:#f8fafc}
-.wrap{max-width:780px;margin:24px auto;padding:16px}
-.box{background:#152033;border:1px solid #263652;border-radius:14px;padding:20px;margin-top:16px}
-h1{margin:0;text-align:center;color:#38bdf8;font-size:28px}
-.tag{text-align:center;color:#94a3b8;margin:6px 0 18px}
-h2,h3{margin-top:0;color:#e2e8f0}
-label{display:block;margin-top:12px;color:#cbd5e1;font-size:14px}
-input,textarea,select,button{width:100%;padding:12px;margin-top:6px;border-radius:8px;border:1px solid #334155;font-size:15px}
-input,textarea,select{background:#0b1220;color:#f8fafc}
-textarea{min-height:90px;resize:vertical}
-button{background:#0284c7;color:#fff;border:0;font-weight:bold;cursor:pointer}
-button:hover{background:#0369a1}
-button.sec{background:#334155}
-button.sec:hover{background:#475569}
-.hide{display:none}
-.nav{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
-.nav button{width:auto;flex:1 1 110px;margin-top:0;padding:10px;font-size:13px}
-.nav button.active{background:#0ea5e9}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-@media(max-width:600px){.grid2{grid-template-columns:1fr}}
-.card-item{background:#0b1220;border:1px solid #263652;border-radius:10px;padding:12px;margin-top:10px}
-.avatar{width:105px;height:105px;border-radius:50%;object-fit:cover;border:2px solid #38bdf8;display:block;margin:10px auto}
-.ok{color:#4ade80;margin-top:10px;min-height:18px}
-.err{color:#f87171;margin-top:10px;min-height:18px}
-.top-bar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
-.badge{background:#1e293b;color:#7dd3fc;padding:6px 10px;border-radius:20px;font-size:13px;border:1px solid #334155}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #0b1220;
+  color: #f8fafc;
+}
+.wrap {
+  max-width: 780px;
+  margin: 24px auto;
+  padding: 16px;
+}
+.box {
+  background: #152033;
+  border: 1px solid #263652;
+  border-radius: 14px;
+  padding: 20px;
+  margin-top: 16px;
+}
+h1 {
+  margin: 0;
+  text-align: center;
+  color: #38bdf8;
+  font-size: 28px;
+}
+.tag {
+  text-align: center;
+  color: #94a3b8;
+  margin: 6px 0 18px;
+}
+h2, h3 {
+  margin-top: 0;
+  color: #e2e8f0;
+}
+label {
+  display: block;
+  margin-top: 12px;
+  color: #cbd5e1;
+  font-size: 14px;
+}
+input, textarea, select, button {
+  width: 100%;
+  padding: 12px;
+  margin-top: 6px;
+  border-radius: 8px;
+  border: 1px solid #334155;
+  font-size: 15px;
+}
+input, textarea, select {
+  background: #0b1220;
+  color: #f8fafc;
+}
+textarea {
+  min-height: 90px;
+  resize: vertical;
+}
+button {
+  background: #0284c7;
+  color: #fff;
+  border: 0;
+  font-weight: bold;
+  cursor: pointer;
+}
+button:hover {
+  background: #0369a1;
+}
+button.sec {
+  background: #334155;
+}
+button.sec:hover {
+  background: #475569;
+}
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+  margin-bottom: 14px;
+}
+.nav button {
+  width: auto;
+  flex: 1 1 110px;
+  margin-top: 0;
+  padding: 10px;
+  font-size: 13px;
+}
+.nav button.active {
+  background: #0ea5e9;
+}
+.grid2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+@media (max-width: 600px) {
+  .grid2 { grid-template-columns: 1fr; }
+}
+.card-item {
+  background: #0b1220;
+  border: 1px solid #263652;
+  border-radius: 10px;
+  padding: 12px;
+  margin-top: 10px;
+}
+.avatar {
+  width: 105px;
+  height: 105px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #38bdf8;
+  display: block;
+  margin: 10px auto;
+}
+.ok {
+  color: #4ade80;
+  margin-top: 10px;
+  min-height: 18px;
+}
+.err {
+  color: #f87171;
+  margin-top: 10px;
+  min-height: 18px;
+}
+.top-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.badge {
+  display: inline-block;
+  margin-top: 6px;
+  background: #1e293b;
+  color: #7dd3fc;
+  padding: 5px 10px;
+  border-radius: 20px;
+  font-size: 13px;
+  border: 1px solid #334155;
+}
 </style>
 </head>
 <body>
@@ -40,39 +154,39 @@ button.sec:hover{background:#475569}
   <p class="tag">Official Team &amp; Management Portal</p>
 
   <!-- FRONT LOGIN SCREEN -->
-  <div class="box" id="loginScreen">
+  <div class="box" id="loginScreen" style="display:block;">
     <h2>Login</h2>
     <label for="loginReg">Registration Number</label>
-    <input id="loginReg" placeholder="e.g. PS786-AR-001 or PS786-AM-000">
+    <input id="loginReg" type="text" placeholder="e.g. PS786-AR-001 or PS786-AM-000">
     <label for="loginCode">Code</label>
     <input id="loginCode" type="password" placeholder="Enter your code">
-    <button type="button" id="loginBtn" onclick="handleLogin()">LOGIN</button>
+    <button type="button" onclick="doLogin()">LOGIN</button>
     <p class="err" id="loginErr"></p>
   </div>
 
   <!-- TEAM / ACTOR PORTAL -->
-  <div class="box hide" id="memberPortal">
+  <div class="box" id="memberPortal" style="display:none;">
     <div class="top-bar">
       <div>
-        <h2 style="margin:0" id="mWelcome">Member Portal</h2>
+        <h2 style="margin:0;" id="mWelcome">Member Portal</h2>
         <span class="badge" id="mBadge"></span>
       </div>
-      <button type="button" class="sec" style="width:auto;margin:0;padding:10px 16px" onclick="logout()">Logout</button>
+      <button type="button" class="sec" style="width:auto;margin:0;padding:10px 16px;" onclick="doLogout()">Logout</button>
     </div>
 
-    <div class="nav" style="margin-top:14px">
-      <button type="button" class="active" data-tab="mDash" onclick="switchMemberTab('mDash', this)">Dashboard</button>
-      <button type="button" data-tab="mDrama" onclick="switchMemberTab('mDrama', this)">Drama</button>
-      <button type="button" data-tab="mSalary" onclick="switchMemberTab('mSalary', this)">Salary</button>
-      <button type="button" data-tab="mAccount" onclick="switchMemberTab('mAccount', this)">Account</button>
-      <button type="button" data-tab="mRequest" onclick="switchMemberTab('mRequest', this)">Submit your request</button>
-      <button type="button" data-tab="mAnnounce" onclick="switchMemberTab('mAnnounce', this)">Announcement</button>
-      <button type="button" data-tab="mCode" onclick="switchMemberTab('mCode', this)">Change Code</button>
+    <div class="nav">
+      <button type="button" class="active" id="btn_mDash" onclick="openMemberTab('mDash', this)">Dashboard</button>
+      <button type="button" id="btn_mDrama" onclick="openMemberTab('mDrama', this)">Drama</button>
+      <button type="button" id="btn_mSalary" onclick="openMemberTab('mSalary', this)">Salary</button>
+      <button type="button" id="btn_mAccount" onclick="openMemberTab('mAccount', this)">Account</button>
+      <button type="button" id="btn_mRequest" onclick="openMemberTab('mRequest', this)">Submit your request</button>
+      <button type="button" id="btn_mAnnounce" onclick="openMemberTab('mAnnounce', this)">Announcement</button>
+      <button type="button" id="btn_mCode" onclick="openMemberTab('mCode', this)">Change Code</button>
     </div>
 
     <!-- 1. DASHBOARD -->
-    <div id="mDash" class="m-tab">
-      <img id="dPhoto" class="avatar" alt="Actor Photo">
+    <div id="mDash" class="mSection" style="display:block;">
+      <img id="dPhoto" class="avatar" alt="Actor Photo" style="display:none;">
       <div class="card-item"><strong>Name:</strong> <span id="dName"></span></div>
       <div class="card-item"><strong>Father Name:</strong> <span id="dFather"></span></div>
       <div class="card-item"><strong>Registration Number:</strong> <span id="dReg"></span></div>
@@ -82,80 +196,80 @@ button.sec:hover{background:#475569}
     </div>
 
     <!-- 2. DRAMA -->
-    <div id="mDrama" class="m-tab hide">
+    <div id="mDrama" class="mSection" style="display:none;">
       <h3>Drama Record</h3>
       <div class="card-item"><strong>Total Dramas Completed:</strong> <span id="drCount"></span></div>
       <div class="card-item"><strong>Currently Doing Drama:</strong> <span id="drCurrent"></span></div>
-      <div class="card-item"><strong>Drama &amp; Performance Details:</strong><br><span id="drPerf" style="white-space:pre-line"></span></div>
+      <div class="card-item"><strong>Drama &amp; Performance Details:</strong><br><span id="drPerf" style="white-space:pre-line;"></span></div>
     </div>
 
     <!-- 3. SALARY -->
-    <div id="mSalary" class="m-tab hide">
+    <div id="mSalary" class="mSection" style="display:none;">
       <h3>Current Salary</h3>
-      <div class="card-item" style="font-size:18px"><strong>Current Salary:</strong> <span id="sCurrent"></span></div>
+      <div class="card-item" style="font-size:18px;"><strong>Current Salary:</strong> <span id="sCurrent"></span></div>
     </div>
 
     <!-- 4. ACCOUNT -->
-    <div id="mAccount" class="m-tab hide">
+    <div id="mAccount" class="mSection" style="display:none;">
       <h3>Account Summary</h3>
-      <div class="card-item" style="font-size:18px"><strong>Total Money Transferred by P Series:</strong> <span id="aTransferred"></span></div>
+      <div class="card-item" style="font-size:18px;"><strong>Total Money Transferred by P Series:</strong> <span id="aTransferred"></span></div>
       <div class="card-item"><strong>Account Notes / Last Transfer Info:</strong> <span id="aNote"></span></div>
     </div>
 
     <!-- 5. SUBMIT YOUR REQUEST -->
-    <div id="mRequest" class="m-tab hide">
+    <div id="mRequest" class="mSection" style="display:none;">
       <h3>Submit Your Request</h3>
       <label for="reqSubject">Subject</label>
-      <input id="reqSubject" placeholder="Application subject">
+      <input id="reqSubject" type="text" placeholder="Application subject">
       <label for="reqText">Application</label>
       <textarea id="reqText" placeholder="Write your application here..."></textarea>
-      <button type="button" onclick="submitRequest()">Submit Application</button>
+      <button type="button" onclick="sendRequest()">Submit Application</button>
       <p class="ok" id="reqMsg"></p>
       <p class="err" id="reqErr"></p>
-      <h3 style="margin-top:20px">My Submitted Applications</h3>
+      <h3 style="margin-top:20px;">My Submitted Applications</h3>
       <div id="myReqList"></div>
     </div>
 
     <!-- 6. ANNOUNCEMENT -->
-    <div id="mAnnounce" class="m-tab hide">
+    <div id="mAnnounce" class="mSection" style="display:none;">
       <h3>Announcements</h3>
       <div id="memberAnnList"></div>
     </div>
 
     <!-- 7. CHANGE CODE ONLY -->
-    <div id="mCode" class="m-tab hide">
+    <div id="mCode" class="mSection" style="display:none;">
       <h3>Change Portal Code</h3>
       <label for="oldCodeInput">Current Code</label>
       <input id="oldCodeInput" type="password" placeholder="Enter current code">
       <label for="newCodeInput">New Code</label>
       <input id="newCodeInput" type="password" placeholder="Enter new code">
-      <button type="button" onclick="changeOwnCode()">Update Code</button>
+      <button type="button" onclick="saveNewMemberCode()">Update Code</button>
       <p class="ok" id="codeMsg"></p>
       <p class="err" id="codeErr"></p>
     </div>
   </div>
 
   <!-- ADMIN PORTAL -->
-  <div class="box hide" id="adminPortal">
+  <div class="box" id="adminPortal" style="display:none;">
     <div class="top-bar">
       <div>
-        <h2 style="margin:0">Admin Portal — Touseef</h2>
+        <h2 style="margin:0;">Admin Portal — Touseef</h2>
         <span class="badge">PS786-AM-000 (Full Control)</span>
       </div>
-      <button type="button" class="sec" style="width:auto;margin:0;padding:10px 16px" onclick="logout()">Logout</button>
+      <button type="button" class="sec" style="width:auto;margin:0;padding:10px 16px;" onclick="doLogout()">Logout</button>
     </div>
 
-    <div class="nav" style="margin-top:14px">
-      <button type="button" class="active" data-atab="aMembers" onclick="switchAdminTab('aMembers', this)">Manage Team Portals</button>
-      <button type="button" data-atab="aAnnounce" onclick="switchAdminTab('aAnnounce', this)">Announcements</button>
-      <button type="button" data-atab="aRequests" onclick="switchAdminTab('aRequests', this)">Applications</button>
-      <button type="button" data-atab="aCode" onclick="switchAdminTab('aCode', this)">Change Admin Code</button>
+    <div class="nav">
+      <button type="button" class="active" onclick="openAdminTab('aMembers', this)">Manage Team Portals</button>
+      <button type="button" onclick="openAdminTab('aAnnounce', this)">Announcements</button>
+      <button type="button" onclick="openAdminTab('aRequests', this)">Applications</button>
+      <button type="button" onclick="openAdminTab('aCode', this)">Change Admin Code</button>
     </div>
 
     <!-- ADMIN: EDIT ANY TEAM MEMBER -->
-    <div id="aMembers" class="a-tab">
+    <div id="aMembers" class="aSection" style="display:block;">
       <label for="adminSelectReg">Select Team Member</label>
-      <select id="adminSelectReg" onchange="loadMemberIntoAdminForm()">
+      <select id="adminSelectReg" onchange="fillAdminForm()">
         <option value="PS786-AR-001">Faizan Shah (PS786-AR-001)</option>
         <option value="PS786-AR-002">Umer Shah (PS786-AR-002)</option>
         <option value="PS786-AR-003">Shahbaz Shah (PS786-AR-003)</option>
@@ -167,91 +281,91 @@ button.sec:hover{background:#475569}
       <div class="grid2">
         <div>
           <label for="fName">Name</label>
-          <input id="fName">
+          <input id="fName" type="text">
         </div>
         <div>
           <label for="fFather">Father Name</label>
-          <input id="fFather">
+          <input id="fFather" type="text">
         </div>
         <div>
           <label for="fDob">Date of Birth</label>
-          <input id="fDob" placeholder="DD-MM-YYYY">
+          <input id="fDob" type="text" placeholder="DD-MM-YYYY">
         </div>
         <div>
           <label for="fContact">Contact</label>
-          <input id="fContact" placeholder="03xx-xxxxxxx">
+          <input id="fContact" type="text" placeholder="03xx-xxxxxxx">
         </div>
         <div>
           <label for="fJoin">Joining Date</label>
-          <input id="fJoin" placeholder="DD-MM-YYYY">
+          <input id="fJoin" type="text" placeholder="DD-MM-YYYY">
         </div>
         <div>
           <label for="fPhoto">Actor Photo URL</label>
-          <input id="fPhoto" placeholder="https://...">
+          <input id="fPhoto" type="text" placeholder="https://...">
         </div>
       </div>
 
-      <h3 style="margin-top:18px">Drama Details</h3>
+      <h3 style="margin-top:18px;">Drama Details</h3>
       <div class="grid2">
         <div>
           <label for="fDramaCount">Dramas Completed</label>
-          <input id="fDramaCount" placeholder="e.g. 4 Dramas">
+          <input id="fDramaCount" type="text" placeholder="e.g. 4 Dramas">
         </div>
         <div>
           <label for="fDramaCurrent">Currently Doing Drama</label>
-          <input id="fDramaCurrent" placeholder="e.g. Drama Title">
+          <input id="fDramaCurrent" type="text" placeholder="e.g. Drama Title">
         </div>
       </div>
       <label for="fDramaPerf">Performance in Dramas</label>
-      <textarea id="fDramaPerf" placeholder="e.g. Drama A: Lead Role (High)&#10;Drama B: Supporting Role (Good)"></textarea>
+      <textarea id="fDramaPerf" placeholder="e.g. Drama A: Lead Role (High)"></textarea>
 
-      <h3 style="margin-top:18px">Salary &amp; Account</h3>
+      <h3 style="margin-top:18px;">Salary &amp; Account</h3>
       <div class="grid2">
         <div>
           <label for="fSalary">Current Salary</label>
-          <input id="fSalary" placeholder="e.g. PKR 50,000 / month">
+          <input id="fSalary" type="text" placeholder="e.g. PKR 50,000 / month">
         </div>
         <div>
           <label for="fTransferred">Total Money Transferred</label>
-          <input id="fTransferred" placeholder="e.g. PKR 200,000">
+          <input id="fTransferred" type="text" placeholder="e.g. PKR 200,000">
         </div>
       </div>
       <label for="fAccNote">Account Transfer Notes</label>
-      <input id="fAccNote" placeholder="e.g. Last transfer cleared on 20-11-2026">
+      <input id="fAccNote" type="text" placeholder="e.g. Last transfer cleared">
 
-      <button type="button" onclick="adminSaveMember()">Save Changes to Member Portal</button>
+      <button type="button" onclick="saveMemberFromAdmin()">Save Changes to Member Portal</button>
       <p class="ok" id="aSaveMsg"></p>
       <p class="err" id="aSaveErr"></p>
     </div>
 
     <!-- ADMIN: ANNOUNCEMENTS -->
-    <div id="aAnnounce" class="a-tab hide">
+    <div id="aAnnounce" class="aSection" style="display:none;">
       <h3>Post New Announcement</h3>
       <label for="annTitle">Title</label>
-      <input id="annTitle" placeholder="Announcement title">
+      <input id="annTitle" type="text" placeholder="Announcement title">
       <label for="annBody">Message</label>
       <textarea id="annBody" placeholder="Write announcement for team members..."></textarea>
-      <button type="button" onclick="postAnnouncement()">Publish Announcement</button>
+      <button type="button" onclick="publishAnn()">Publish Announcement</button>
       <p class="ok" id="annMsg"></p>
       <p class="err" id="annErr"></p>
-      <h3 style="margin-top:20px">Published Announcements</h3>
+      <h3 style="margin-top:20px;">Published Announcements</h3>
       <div id="adminAnnList"></div>
     </div>
 
     <!-- ADMIN: APPLICATIONS -->
-    <div id="aRequests" class="a-tab hide">
+    <div id="aRequests" class="aSection" style="display:none;">
       <h3>Submitted Applications from Team</h3>
       <div id="adminReqList"></div>
     </div>
 
     <!-- ADMIN: CHANGE OWN CODE -->
-    <div id="aCode" class="a-tab hide">
+    <div id="aCode" class="aSection" style="display:none;">
       <h3>Change Admin Code</h3>
       <label for="aOldCode">Current Code</label>
       <input id="aOldCode" type="password">
       <label for="aNewCode">New Code</label>
       <input id="aNewCode" type="password">
-      <button type="button" onclick="changeAdminCode()">Update Admin Code</button>
+      <button type="button" onclick="saveNewAdminCode()">Update Admin Code</button>
       <p class="ok" id="aCodeMsg"></p>
       <p class="err" id="aCodeErr"></p>
     </div>
@@ -259,10 +373,10 @@ button.sec:hover{background:#475569}
 </div>
 
 <script>
-const DEFAULT_CODE = "12345678";
-const STORAGE_KEY = "p_series_portal_state_v1";
+var DEFAULT_CODE = "12345678";
+var STORAGE_KEY = "p_series_portal_final_v1";
 
-const INITIAL_MEMBERS = {
+var BASE_MEMBERS = {
   "PS786-AR-001": { name: "Faizan Shah", fatherName: "", dob: "", contact: "", joiningDate: "", photo: "", dramaCount: "0", currentDrama: "None", dramaPerformance: "", currentSalary: "Not Set", totalTransferred: "PKR 0", accountNote: "", code: DEFAULT_CODE },
   "PS786-AR-002": { name: "Umer Shah", fatherName: "", dob: "", contact: "", joiningDate: "", photo: "", dramaCount: "0", currentDrama: "None", dramaPerformance: "", currentSalary: "Not Set", totalTransferred: "PKR 0", accountNote: "", code: DEFAULT_CODE },
   "PS786-AR-003": { name: "Shahbaz Shah", fatherName: "", dob: "", contact: "", joiningDate: "", photo: "", dramaCount: "0", currentDrama: "None", dramaPerformance: "", currentSalary: "Not Set", totalTransferred: "PKR 0", accountNote: "", code: DEFAULT_CODE },
@@ -271,142 +385,151 @@ const INITIAL_MEMBERS = {
   "PS786-AR-006": { name: "Hamza Shah", fatherName: "", dob: "", contact: "", joiningDate: "", photo: "", dramaCount: "0", currentDrama: "None", dramaPerformance: "", currentSalary: "Not Set", totalTransferred: "PKR 0", accountNote: "", code: DEFAULT_CODE }
 };
 
-function cloneMembers() {
-  const copy = {};
-  Object.keys(INITIAL_MEMBERS).forEach(function (k) {
-    copy[k] = Object.assign({}, INITIAL_MEMBERS[k]);
-  });
-  return copy;
+function makeFreshMembers() {
+  var out = {};
+  for (var reg in BASE_MEMBERS) {
+    out[reg] = {};
+    for (var prop in BASE_MEMBERS[reg]) {
+      out[reg][prop] = BASE_MEMBERS[reg][prop];
+    }
+  }
+  return out;
 }
 
-function defaultState() {
+function makeFreshState() {
   return {
     admin: { reg: "PS786-AM-000", name: "Touseef", code: DEFAULT_CODE },
-    members: cloneMembers(),
+    members: makeFreshMembers(),
     announcements: [],
     requests: []
   };
 }
 
-function normalizeState(raw) {
-  const base = defaultState();
-  if (!raw || typeof raw !== "object") return base;
-  const mergedMembers = cloneMembers();
+function sanitizeState(raw) {
+  var fresh = makeFreshState();
+  if (!raw || typeof raw !== "object") return fresh;
+
+  if (raw.admin && typeof raw.admin === "object") {
+    for (var ak in raw.admin) fresh.admin[ak] = raw.admin[ak];
+  }
   if (raw.members && typeof raw.members === "object") {
-    Object.keys(mergedMembers).forEach(function (regKey) {
-      if (raw.members[regKey] && typeof raw.members[regKey] === "object") {
-        mergedMembers[regKey] = Object.assign({}, mergedMembers[regKey], raw.members[regKey]);
+    for (var mReg in fresh.members) {
+      if (raw.members[mReg] && typeof raw.members[mReg] === "object") {
+        for (var mk in raw.members[mReg]) {
+          fresh.members[mReg][mk] = raw.members[mReg][mk];
+        }
       }
-    });
+    }
   }
-  return {
-    admin: Object.assign({}, base.admin, raw.admin || {}),
-    members: mergedMembers,
-    announcements: Array.isArray(raw.announcements) ? raw.announcements : [],
-    requests: Array.isArray(raw.requests) ? raw.requests : []
-  };
+  if (raw.announcements && raw.announcements.length) {
+    fresh.announcements = raw.announcements;
+  }
+  if (raw.requests && raw.requests.length) {
+    fresh.requests = raw.requests;
+  }
+  return fresh;
 }
 
-function loadState() {
+function loadPortalData() {
   try {
-    const raw = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
-    return normalizeState(raw);
+    var txt = localStorage.getItem(STORAGE_KEY);
+    if (!txt) return makeFreshState();
+    return sanitizeState(JSON.parse(txt));
   } catch (e) {
-    return defaultState();
+    return makeFreshState();
   }
 }
 
-let state = loadState();
-let activeReg = null;
-let activeRole = null;
+var portalData = loadPortalData();
+var currentUserReg = null;
+var currentUserRole = null;
 
-function persistState() {
+function savePortalData() {
   try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(portalData));
   } catch (e) {}
-  if (typeof window.onPortalStateUpdated === "function") {
-    window.onPortalStateUpdated(state);
+  if (typeof window.syncPortalToFirebase === "function") {
+    window.syncPortalToFirebase(portalData);
   }
 }
 
-window.applyExternalPortalState = function (incoming) {
-  state = normalizeState(incoming);
+window.receiveFirebasePortalData = function (incoming) {
+  portalData = sanitizeState(incoming);
   try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(portalData));
   } catch (e) {}
-  refreshActiveViews();
+  if (currentUserRole === "member" && currentUserReg) {
+    showMemberData(currentUserReg);
+  } else if (currentUserRole === "admin") {
+    showAdminLists();
+  }
 };
 
-window.getPortalState = function () {
-  return state;
+window.getPortalDataForFirebase = function () {
+  return portalData;
 };
 
-function esc(str) {
-  return String(str || "").replace(/[&<>"']/g, function (m) {
-    return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m];
-  });
+function escHtml(v) {
+  return String(v || "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
 }
 
-function refreshActiveViews() {
-  if (activeRole === "member" && activeReg) {
-    renderMemberPortal(activeReg);
-  } else if (activeRole === "admin") {
-    renderAdminLists();
-  }
-}
-
-function handleLogin() {
-  const regInput = document.getElementById("loginReg");
-  const codeInput = document.getElementById("loginCode");
-  const err = document.getElementById("loginErr");
-  const reg = (regInput ? regInput.value : "").trim().toUpperCase();
-  const code = (codeInput ? codeInput.value : "").trim();
-  if (err) err.innerText = "";
+function doLogin() {
+  var regEl = document.getElementById("loginReg");
+  var codeEl = document.getElementById("loginCode");
+  var errEl = document.getElementById("loginErr");
+  var reg = regEl ? regEl.value.replace(/^\s+|\s+$/g, "").toUpperCase() : "";
+  var code = codeEl ? codeEl.value.replace(/^\s+|\s+$/g, "") : "";
+  errEl.innerHTML = "";
 
   if (!reg || !code) {
-    if (err) err.innerText = "Please enter Registration Number and Code.";
+    errEl.innerHTML = "Please enter Registration Number and Code.";
     return;
   }
 
-  if (reg === state.admin.reg) {
-    if (code !== state.admin.code) {
-      if (err) err.innerText = "Invalid Admin Code.";
+  if (reg === portalData.admin.reg) {
+    if (code !== portalData.admin.code) {
+      errEl.innerHTML = "Invalid Admin Code.";
       return;
     }
-    activeRole = "admin";
-    activeReg = reg;
-    document.getElementById("loginScreen").classList.add("hide");
-    document.getElementById("memberPortal").classList.add("hide");
-    document.getElementById("adminPortal").classList.remove("hide");
-    loadMemberIntoAdminForm();
-    renderAdminLists();
+    currentUserRole = "admin";
+    currentUserReg = reg;
+    document.getElementById("loginScreen").style.display = "none";
+    document.getElementById("memberPortal").style.display = "none";
+    document.getElementById("adminPortal").style.display = "block";
+    fillAdminForm();
+    showAdminLists();
     return;
   }
 
-  const member = state.members[reg];
+  var member = portalData.members[reg];
   if (!member) {
-    if (err) err.innerText = "Registration Number not found.";
+    errEl.innerHTML = "Registration Number not found.";
     return;
   }
   if (code !== member.code) {
-    if (err) err.innerText = "Invalid Code.";
+    errEl.innerHTML = "Invalid Code.";
     return;
   }
 
-  activeRole = "member";
-  activeReg = reg;
-  document.getElementById("loginScreen").classList.add("hide");
-  document.getElementById("adminPortal").classList.add("hide");
-  document.getElementById("memberPortal").classList.remove("hide");
-  renderMemberPortal(reg);
+  currentUserRole = "member";
+  currentUserReg = reg;
+  document.getElementById("loginScreen").style.display = "none";
+  document.getElementById("adminPortal").style.display = "none";
+  document.getElementById("memberPortal").style.display = "block";
+  openMemberTab("mDash", document.getElementById("btn_mDash"));
+  showMemberData(reg);
 }
 
-function renderMemberPortal(reg) {
-  const m = state.members[reg];
-  document.getElementById("mWelcome").innerText = m.name + " — Portal";
-  document.getElementById("mBadge").innerText = reg;
+function showMemberData(reg) {
+  var m = portalData.members[reg];
+  document.getElementById("mWelcome").innerHTML = escHtml(m.name) + " — Portal";
+  document.getElementById("mBadge").innerHTML = escHtml(reg);
 
-  const img = document.getElementById("dPhoto");
+  var img = document.getElementById("dPhoto");
   if (m.photo) {
     img.src = m.photo;
     img.style.display = "block";
@@ -415,56 +538,35 @@ function renderMemberPortal(reg) {
     img.style.display = "none";
   }
 
-  document.getElementById("dName").innerText = m.name || "-";
-  document.getElementById("dFather").innerText = m.fatherName || "-";
-  document.getElementById("dReg").innerText = reg;
-  document.getElementById("dDob").innerText = m.dob || "-";
-  document.getElementById("dContact").innerText = m.contact || "-";
-  document.getElementById("dJoin").innerText = m.joiningDate || "-";
+  document.getElementById("dName").innerHTML = escHtml(m.name || "-");
+  document.getElementById("dFather").innerHTML = escHtml(m.fatherName || "-");
+  document.getElementById("dReg").innerHTML = escHtml(reg);
+  document.getElementById("dDob").innerHTML = escHtml(m.dob || "-");
+  document.getElementById("dContact").innerHTML = escHtml(m.contact || "-");
+  document.getElementById("dJoin").innerHTML = escHtml(m.joiningDate || "-");
 
-  document.getElementById("drCount").innerText = m.dramaCount || "0";
-  document.getElementById("drCurrent").innerText = m.currentDrama || "None";
-  document.getElementById("drPerf").innerText = m.dramaPerformance || "No performance record added yet.";
+  document.getElementById("drCount").innerHTML = escHtml(m.dramaCount || "0");
+  document.getElementById("drCurrent").innerHTML = escHtml(m.currentDrama || "None");
+  document.getElementById("drPerf").innerHTML = escHtml(m.dramaPerformance || "No performance record added yet.");
 
-  document.getElementById("sCurrent").innerText = m.currentSalary || "Not Set";
-  document.getElementById("aTransferred").innerText = m.totalTransferred || "PKR 0";
-  document.getElementById("aNote").innerText = m.accountNote || "-";
+  document.getElementById("sCurrent").innerHTML = escHtml(m.currentSalary || "Not Set");
+  document.getElementById("aTransferred").innerHTML = escHtml(m.totalTransferred || "PKR 0");
+  document.getElementById("aNote").innerHTML = escHtml(m.accountNote || "-");
 
-  const annBox = document.getElementById("memberAnnList");
-  annBox.innerHTML = state.announcements.length
-    ? state.announcements.map(function (a) {
-        return '<div class="card-item"><strong>' + esc(a.title) + '</strong><div style="color:#94a3b8;font-size:12px">' + esc(a.date) + '</div><p style="margin:8px 0 0">' + esc(a.body) + '</p></div>';
-      }).join("")
-    : '<div class="card-item">No announcements yet.</div>';
-
-  const mine = state.requests.filter(function (r) { return r.reg === reg; });
-  const myReqBox = document.getElementById("myReqList");
-  myReqBox.innerHTML = mine.length
-    ? mine.map(function (r) {
-        return '<div class="card-item"><strong>' + esc(r.subject) + '</strong><div style="color:#94a3b8;font-size:12px">' + esc(r.date) + '</div><p style="margin:8px 0 0">' + esc(r.text) + '</p></div>';
-      }).join("")
-    : '<div class="card-item">No applications submitted yet.</div>';
-}
-
-function switchMemberTab(tabId, btn) {
-  document.querySelectorAll(".m-tab").forEach(function (el) { el.classList.add("hide"); });
-  document.getElementById(tabId).classList.remove("hide");
-  document.querySelectorAll("#memberPortal .nav button").forEach(function (b) { b.classList.remove("active"); });
-  if (btn) btn.classList.add("active");
-}
-
-function submitRequest() {
-  const subject = document.getElementById("reqSubject").value.trim();
-  const text = document.getElementById("reqText").value.trim();
-  const msg = document.getElementById("reqMsg");
-  const err = document.getElementById("reqErr");
-  msg.innerText = "";
-  err.innerText = "";
-
-  if (!subject || !text) {
-    err.innerText = "Please enter subject and application text.";
-    return;
+  var annHtml = "";
+  if (portalData.announcements.length > 0) {
+    for (var i = 0; i < portalData.announcements.length; i++) {
+      var a = portalData.announcements[i];
+      annHtml += '<div class="card-item"><strong>' + escHtml(a.title) + '</strong><div style="color:#94a3b8;font-size:12px;">' + escHtml(a.date) + '</div><p style="margin:8px 0 0;">' + escHtml(a.body) + '</p></div>';
+    }
+  } else {
+    annHtml = '<div class="card-item">No announcements yet.</div>';
   }
+  document.getElementById("memberAnnList").innerHTML = annHtml;
 
-  const m = state.members[activeReg];
-  stat
+  var mine = [];
+  for (var j = 0; j < portalData.requests.length; j++) {
+    if (portalData.requests[j].reg === reg) mine.push(portalData.requests[j]);
+  }
+  var reqHtml = "";
+  if (
